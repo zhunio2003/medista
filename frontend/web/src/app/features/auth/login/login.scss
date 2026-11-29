@@ -155,6 +155,10 @@ $stack-below: 900px;
   }
 }
 
+  &__toggle {
+    margin-right: var(--spacing-1);
+  }
+
 .login-forgot {
   text-align: right;
 
