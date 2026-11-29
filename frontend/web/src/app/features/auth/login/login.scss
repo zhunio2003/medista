@@ -8,6 +8,9 @@
 
 @use '@angular/material' as mat;
 
+// Punto de corte: por debajo de este ancho los paneles se apilan.
+$stack-below: 900px;
+
 // -----------------------------------------------------------------------------
 // Fondo de la página
 // -----------------------------------------------------------------------------
@@ -180,4 +183,48 @@
   color: var(--color-text-disabled);
   font-size: var(--font-size-caption);
   text-align: center;
+}
+
+// -----------------------------------------------------------------------------
+// Pantallas angostas: los paneles se apilan
+// -----------------------------------------------------------------------------
+@media (max-width: $stack-below) {
+  .login-wrapper {
+    padding: var(--spacing-4);
+  }
+
+  .login-card {
+    flex-direction: column;
+    // En tablet la tarjeta no necesita todo el ancho: el formulario mide 360px.
+    width: min(560px, 100%);
+    min-height: 0;
+    border-width: 6px;
+    border-radius: 28px;
+  }
+
+  // La marca se vuelve una cabecera con el caduceo centrado.
+  .login-brand {
+    flex: none;
+    padding: var(--spacing-6) var(--spacing-6) var(--spacing-4);
+
+    // La cuña ahora muerde hacia abajo en vez de hacia la derecha.
+    &::after {
+      inset: auto 0 -24px 0; // top auto, right 0, bottom -24px, left 0
+      width: 100%;
+      height: 48px;
+      clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+    }
+
+    &__mark {
+      width: 132px;
+    }
+  }
+
+  .login-panel {
+    padding: var(--spacing-12) var(--spacing-6) var(--spacing-8);
+  }
+
+  .login-title {
+    font-size: var(--font-size-h1);
+  }
 }
