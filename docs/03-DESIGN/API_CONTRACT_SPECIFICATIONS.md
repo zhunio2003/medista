@@ -2078,7 +2078,7 @@ Acceso restringido exclusivamente al `ROLE_ADMIN` salvo lecturas de catálogos r
 
 **Response body (éxito — `200 OK`)**
 
-Array plano (no paginado, son ~16 carreras):
+Array plano (no paginado, el catálogo de carreras es pequeño):
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
