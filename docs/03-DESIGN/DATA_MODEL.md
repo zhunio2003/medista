@@ -226,7 +226,7 @@ Catálogo de carreras académicas ofrecidas por la institución. Normaliza los d
 | `name` | `VARCHAR(150)` | NOT NULL, UNIQUE | Nombre completo de la carrera académica |
 | `is_active` | `BOOLEAN` | NOT NULL, DEFAULT true | Indicador de eliminación lógica / desactivación |
 
-**Datos iniciales:** 16 registros correspondientes a las carreras actuales de la institución. Cargados mediante migración semilla de Flyway en el primer despliegue.
+**Datos iniciales:** un conjunto genérico de carreras de ejemplo, que cada institución ajusta desde M8. Cargados mediante migración semilla de Flyway en el primer despliegue.
 
 ---
 
