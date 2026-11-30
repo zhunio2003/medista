@@ -18,7 +18,7 @@
 
 **Arquitectura:** Monolito modular — una sola aplicación organizada internamente por módulos bien separados, preparada para extraer módulos a servicios independientes si se requiere en el futuro.
 
-**Población actual:** ~500 estudiantes, 16 carreras, 1 médico. Diseñado para escalar a miles de usuarios.
+**Población actual:** cientos de estudiantes en varias carreras, atendidos por un médico. Diseñado para escalar a miles de usuarios.
 
 ---
 
