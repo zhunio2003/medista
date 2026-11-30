@@ -77,6 +77,6 @@ jasypt:
 # ===== LOGGING =====
 logging:
   level:
-    ec.tecazuay.medista: DEBUG
+    ec.insti.medista: DEBUG
     org.springframework.security: DEBUG
     org.flywaydb: INFO
