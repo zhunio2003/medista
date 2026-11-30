@@ -1,4 +1,4 @@
-package ec.tecazuay.medista;
+package ec.insti.medista;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
