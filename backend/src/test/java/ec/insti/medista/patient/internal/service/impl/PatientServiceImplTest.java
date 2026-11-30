@@ -50,8 +50,8 @@ class PatientServiceImplTest {
     private CreatePatientRequest validCreateRequest() {
         return new CreatePatientRequest(
                 null, 3L, "0102030405", "Carlos", "Vásquez", "Quinto",
-                "Av. Solano", "El Vergel", "Sucre", "Cuenca", "Azuay",
-                "0987654321", LocalDate.of(2003, 8, 14), "Cuenca", "Ecuador",
+                "Av. Amazonas", "La Mariscal", "Mariscal Sucre", "Quito", "Pichincha",
+                "0987654321", LocalDate.of(2003, 8, 14), "Quito", "Ecuador",
                 "MALE", "SINGLE", "O_POSITIVE"
         );
     }
@@ -59,8 +59,8 @@ class PatientServiceImplTest {
     private CreatePatientRequest validCreateRequestWithUser(Long userId) {
         return new CreatePatientRequest(
                 userId, 3L, "0102030405", "Carlos", "Vásquez", "Quinto",
-                "Av. Solano", "El Vergel", "Sucre", "Cuenca", "Azuay",
-                "0987654321", LocalDate.of(2003, 8, 14), "Cuenca", "Ecuador",
+                "Av. Amazonas", "La Mariscal", "Mariscal Sucre", "Quito", "Pichincha",
+                "0987654321", LocalDate.of(2003, 8, 14), "Quito", "Ecuador",
                 "MALE", "SINGLE", "O_POSITIVE"
         );
     }
@@ -68,8 +68,8 @@ class PatientServiceImplTest {
     private UpdatePatientRequest validUpdateRequest(Long careerId) {
         return new UpdatePatientRequest(
                 careerId, "Carlos", "Vásquez", "Sexto",
-                "Av. Solano", "El Vergel", "Sucre", "Cuenca", "Azuay",
-                "0987654321", LocalDate.of(2003, 8, 14), "Cuenca", "Ecuador",
+                "Av. Amazonas", "La Mariscal", "Mariscal Sucre", "Quito", "Pichincha",
+                "0987654321", LocalDate.of(2003, 8, 14), "Quito", "Ecuador",
                 "MALE", "SINGLE", "O_POSITIVE"
         );
     }
