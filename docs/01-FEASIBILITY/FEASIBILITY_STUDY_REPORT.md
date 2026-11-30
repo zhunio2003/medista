@@ -46,7 +46,7 @@
 
 El presente documento constituye el Estudio de Factibilidad del sistema **MEDISTA**, desarrollado para el Departamento Médico de cualquier institucion. Su propósito es evaluar de manera integral y objetiva la viabilidad del proyecto desde las dimensiones técnica, operativa, económica, legal y temporal, proporcionando los fundamentos necesarios para respaldar la decisión de desarrollo e implementación del sistema.
 
-**MEDISTA** es un sistema de gestión de atención médica que digitaliza completamente el proceso de atención clínica del instituto, el cual opera actualmente de forma manual mediante formularios en papel. El sistema contempla una plataforma web para el personal médico y administrativo, y una aplicación móvil para los estudiantes, sirviendo a una población de aproximadamente 500 estudiantes distribuidos en 16 carreras.
+**MEDISTA** es un sistema de gestión de atención médica que digitaliza completamente el proceso de atención clínica del instituto, el cual opera actualmente de forma manual mediante formularios en papel. El sistema contempla una plataforma web para el personal médico y administrativo, y una aplicación móvil para los estudiantes, sirviendo a una población de cientos de estudiantes distribuidos en varias carreras.
 
 Este estudio analiza cada dimensión de factibilidad con base en los requerimientos reales del Departamento Médico, la normativa ecuatoriana aplicable y las condiciones institucionales existentes, con el objetivo de determinar si el proyecto debe ejecutarse, bajo qué condiciones, y con qué consideraciones de riesgo.
 
