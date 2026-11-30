@@ -1,7 +1,7 @@
 -- =============================================================
 -- V3__create_careers.sql
 -- Crea el catálogo de carreras académicas e inserta las 16
--- carreras activas del Instituto Superior Universitario TEC Azuay.
+-- carreras activas de la institución en el primer despliegue.
 -- Debe existir antes de crear la tabla patients (FK careers.id).
 -- =============================================================
 
