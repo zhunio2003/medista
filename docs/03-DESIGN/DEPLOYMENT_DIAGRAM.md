@@ -324,7 +324,7 @@ Esta sección describe cómo se materializa el despliegue en los escenarios oper
 
 ### Despliegue on-premise sobre el servidor del instituto
 
-La decisión de desplegar en el servidor local del instituto, en lugar de en la nube, responde a tres factores concretos: el instituto ya cuenta con infraestructura de servidor existente, los datos clínicos de estudiantes son datos sensibles bajo la LOPDP y mantenerlos en infraestructura controlada por la institución reduce el riesgo y la complejidad de cumplimiento normativo, y el costo operativo de un servidor propio es inferior al de servicios en la nube para esta escala (~500 usuarios).
+La decisión de desplegar en el servidor local del instituto, en lugar de en la nube, responde a tres factores concretos: el instituto ya cuenta con infraestructura de servidor existente, los datos clínicos de estudiantes son datos sensibles bajo la LOPDP y mantenerlos en infraestructura controlada por la institución reduce el riesgo y la complejidad de cumplimiento normativo, y el costo operativo de un servidor propio es inferior al de servicios en la nube para esta escala (cientos de usuarios).
 
 La arquitectura con Docker Compose es deliberadamente migrable: si en el futuro la institución decide moverse a la nube o adoptar Kubernetes, los contenedores son portables sin cambios en el código.
 
