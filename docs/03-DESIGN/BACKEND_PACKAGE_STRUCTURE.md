@@ -40,7 +40,7 @@
 
 Este documento especifica la organización física del código fuente del backend de MEDISTA. Define el árbol de paquetes Java completo, los patrones de diseño aplicados en cada capa y el contrato de aislamiento entre los ocho módulos funcionales del sistema.
 
-El backend de MEDISTA es un monolito modular implementado con Java 21 y Spring Boot 3.3, cuya estructura interna está organizada bajo un esquema *module-first* con separación estricta entre el contrato público de cada módulo y su implementación interna. Esta organización es el puente entre las decisiones arquitectónicas formalizadas en el Diagrama de Componentes y el Modelo de Datos, y la fase de implementación que se ejecutará a continuación.
+El backend de MEDISTA es un monolito modular implementado con Java 21 y Spring Boot 4.0, cuya estructura interna está organizada bajo un esquema *module-first* con separación estricta entre el contrato público de cada módulo y su implementación interna. Esta organización es el puente entre las decisiones arquitectónicas formalizadas en el Diagrama de Componentes y el Modelo de Datos, y la fase de implementación que se ejecutará a continuación.
 
 El documento asume que el lector está familiarizado con los siguientes entregables previos: la Visión del Sistema, el Stack Tecnológico, la Especificación de Requisitos de Software, el Diagrama de Componentes, el Diagrama de Despliegue, los Diagramas de Secuencia y el Modelo de Datos. Cada decisión presentada aquí responde directamente a restricciones definidas en esos documentos.
 

@@ -45,7 +45,7 @@ El diagrama visual de componentes se encuentra en el archivo `docs/02-DESIGN/dia
 | C1 | Angular Web App | Cliente web | Browser del usuario | Angular 19, Angular Material, NgRx Signals, Tailwind CSS |
 | C2 | Android App | Cliente móvil | Dispositivo del estudiante | Kotlin, Android nativo |
 | C3 | Nginx Reverse Proxy | Proxy inverso | Servidor local del instituto | Nginx (contenedor Docker) |
-| C4 | Spring Boot Backend | Servidor de aplicación | Servidor local del instituto | Java 21, Spring Boot 3.3 (contenedor Docker) |
+| C4 | Spring Boot Backend | Servidor de aplicación | Servidor local del instituto | Java 21, Spring Boot 4.0 (contenedor Docker) |
 | C5 | PostgreSQL 16 | Base de datos relacional | Servidor local del instituto | PostgreSQL 16 (contenedor Docker) |
 | C6 | Redis 7 | Almacén en memoria | Servidor local del instituto | Redis 7 (contenedor Docker) |
 | C7 | Firebase Cloud Messaging | Servicio externo de mensajería | Infraestructura de Google | FCM HTTP v1 API |
@@ -99,7 +99,7 @@ Sus responsabilidades son: terminación SSL/TLS (los clientes hablan HTTPS con N
 
 ### 3.4 Spring Boot Backend
 
-Monolito modular desarrollado con Java 21 y Spring Boot 3.3. Contiene la totalidad de la lógica de negocio del sistema, organizada en ocho módulos funcionales independientes con separación estricta de capas internas (controller → service → repository → mapper → entity).
+Monolito modular desarrollado con Java 21 y Spring Boot 4.0. Contiene la totalidad de la lógica de negocio del sistema, organizada en ocho módulos funcionales independientes con separación estricta de capas internas (controller → service → repository → mapper → entity).
 
 Expone una API REST consumida por ambos clientes, gestiona autenticación y autorización mediante JWT con Spring Security, persiste datos en PostgreSQL a través de JPA/Hibernate, utiliza Redis para caché, blacklist de tokens y rate limiting, coordina el envío de notificaciones push a través de FCM, y emite eventos en tiempo real a los clientes web mediante WebSocket/STOMP.
 
