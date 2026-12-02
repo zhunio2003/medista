@@ -126,12 +126,12 @@ Todos los artefactos del servidor se despliegan como contenedores Docker orquest
 
 | # | Artefacto | Contenedor | Imagen base | Puerto interno | Descripción |
 |---|-----------|-----------|-------------|----------------|-------------|
-| A1 | `medista-nginx` | `nginx` | `nginx:alpine` | 443 (expuesto a LAN) | Proxy inverso. Sirve la SPA Angular estática y enruta peticiones al backend |
-| A2 | `medista-backend` | `app` | `eclipse-temurin:21-jre` | 8080 (interno) | JAR ejecutable del backend Spring Boot |
-| A3 | `medista-db` | `postgres` | `postgres:16-alpine` | 5432 (interno) | Base de datos relacional principal del sistema |
-| A4 | `medista-redis` | `redis` | `redis:7-alpine` | 6379 (interno) | Almacén en memoria para caché, blacklist JWT y rate limiting |
-| A5 | `medista-prometheus` | `prometheus` | `prom/prometheus` | 9090 (interno) | Recolección de métricas del sistema |
-| A6 | `medista-grafana` | `grafana` | `grafana/grafana` | 3000 (interno, acceso restringido) | Dashboards de monitoreo de infraestructura |
+| A1 | `medista-nginx` | `nginx` (pendiente: aún no está en `docker-compose.yml`) | `nginx:alpine` | 443 (expuesto a LAN) | Proxy inverso. Sirve la SPA Angular estática y enruta peticiones al backend |
+| A2 | `medista-backend` | `backend_medista` | `eclipse-temurin:21-jre` | 8000 (interno) | JAR ejecutable del backend Spring Boot |
+| A3 | `medista-db` | `postgres_medista` | `postgres:16-alpine` | 5432 (interno) | Base de datos relacional principal del sistema |
+| A4 | `medista-redis` | `redis_medista` | `redis:7-alpine` | 6379 (interno) | Almacén en memoria para caché, blacklist JWT y rate limiting |
+| A5 | `medista-prometheus` | `prometheus_medista` | `prom/prometheus` | 9090 (interno) | Recolección de métricas del sistema |
+| A6 | `medista-grafana` | `grafana_medista` | `grafana/grafana` | 3000 (interno, acceso restringido) | Dashboards de monitoreo de infraestructura |
 
 > **Nota sobre los archivos estáticos de Angular:** El build de producción de la aplicación Angular (`ng build --configuration production`) genera archivos estáticos (HTML, JS, CSS) que se copian al contenedor Nginx durante la construcción de la imagen. No existe un contenedor separado para el frontend.
 
@@ -221,7 +221,7 @@ Red LAN del Instituto (192.168.x.x)
 ┌──────────────────────────────────────────────────────────────┐
 │                    medista-network (Docker bridge)           │
 │                                                              │
-│  ┌─────────────┐    HTTP :8080    ┌──────────────────────┐   │
+│  ┌─────────────┐    HTTP :8000    ┌──────────────────────┐   │
 │  │    nginx    │ ───────────────► │   spring-boot app    │   │
 │  │  (A1)       │                  │   (A2)               │   │
 │  └─────────────┘                  └──────────────────────┘   │
@@ -255,13 +255,15 @@ Red LAN del Instituto (192.168.x.x)
 | Contenedor | Puerto interno | Expuesto a LAN | Expuesto fuera de Docker | Notas |
 |-----------|---------------|----------------|--------------------------|-------|
 | `nginx` | 443 | ✅ Sí | ✅ Sí (único punto de entrada) | Puerto de entrada al sistema |
-| `app` | 8080 | ❌ No | ❌ No | Solo accesible desde `nginx` en la red Docker |
-| `postgres` | 5432 | ❌ No | ❌ No | Solo accesible desde `app` en la red Docker |
-| `redis` | 6379 | ❌ No | ❌ No | Solo accesible desde `app` en la red Docker |
-| `prometheus` | 9090 | ❌ No | ❌ No | Solo accesible internamente |
-| `grafana` | 3000 | ❌ No (acceso restringido) | ❌ No | Acceso manual habilitado por admin en caso de necesidad |
+| `backend_medista` | 8000 | ❌ No | ❌ No | Solo accesible desde `nginx` en la red Docker |
+| `postgres_medista` | 5432 | ❌ No | ❌ No | Solo accesible desde `backend_medista` en la red Docker |
+| `redis_medista` | 6379 | ❌ No | ❌ No | Solo accesible desde `backend_medista` en la red Docker |
+| `prometheus_medista` | 9090 | ❌ No | ❌ No | Solo accesible internamente |
+| `grafana_medista` | 3000 | ❌ No (acceso restringido) | ❌ No | Acceso manual habilitado por admin en caso de necesidad |
 
 > **Principio aplicado:** mínima superficie de ataque. Solo Nginx tiene exposición a la red. Todos los demás servicios operan en aislamiento de red total.
+
+> **Estado actual (desarrollo):** Nginx todavía no está en `docker-compose.yml`, así que el backend se publica directamente en el puerto 8000 del host. PostgreSQL (5433), Redis (6380), Prometheus (9091) y Grafana (3001) se publican solo en `127.0.0.1`, para usarlos desde la propia máquina sin exponerlos a la LAN. Los contenedores usan la red por defecto de Compose (`medista_default`) en lugar de `medista-network`. Cuando se agregue Nginx, se quitan estas publicaciones y se llega a la tabla de arriba.
 
 ---
 
