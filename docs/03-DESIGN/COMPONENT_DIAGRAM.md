@@ -212,7 +212,7 @@ STOMP (Simple Text Oriented Messaging Protocol) se usa como protocolo de mensaje
 
 Interfaz de conectividad de base de datos Java utilizada por Spring Data JPA e Hibernate para toda la persistencia del sistema. La gestión del pool de conexiones se realiza con HikariCP, incluido por defecto en Spring Boot.
 
-- **Pool de conexiones:** HikariCP con configuración de tamaño máximo acorde a la carga esperada (≤ 500 usuarios concurrentes).
+- **Pool de conexiones:** HikariCP con configuración de tamaño máximo acorde a la carga esperada (cientos de usuarios concurrentes como máximo).
 - **Transacciones:** Gestionadas declarativamente mediante `@Transactional` de Spring. Todas las operaciones de escritura son transaccionales — ante error parcial, la operación completa se revierte.
 - **Migraciones:** Flyway ejecuta automáticamente los scripts de migración pendientes al iniciar el backend, garantizando que el esquema de base de datos esté siempre sincronizado con la versión del código desplegado.
 - **Cifrado de campos:** Los campos clínicos sensibles son cifrados/descifrados mediante las funciones `pgp_sym_encrypt` / `pgp_sym_decrypt` de la extensión `pgcrypto`, invocadas desde las queries de Hibernate.
