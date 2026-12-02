@@ -137,7 +137,7 @@ El sistema será desplegado en el servidor local de las instituciones, administr
 | Almacenamiento | 100 GB SSD |
 | Conectividad | Red institucional con acceso interno |
  
-Estas especificaciones son suficientes para soportar la población actual de aproximadamente 500 estudiantes y el volumen de atenciones médicas proyectado, con margen de crecimiento. El despliegue se realizará mediante Docker Compose, lo que permite una instalación limpia, aislada y reproducible sobre el sistema operativo existente sin interferir con otros servicios institucionales.
+Estas especificaciones son suficientes para soportar la población actual de cientos de estudiantes y el volumen de atenciones médicas proyectado, con margen de crecimiento. El despliegue se realizará mediante Docker Compose, lo que permite una instalación limpia, aislada y reproducible sobre el sistema operativo existente sin interferir con otros servicios institucionales.
  
 ### 5.2 Software y Stack Tecnológico
  
