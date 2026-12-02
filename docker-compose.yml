@@ -11,6 +11,8 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASS=${POSTGRES_PASS}
+      - REDIS_HOST=redis_medista
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
     ports:
       - "8000:8000"
     depends_on:
