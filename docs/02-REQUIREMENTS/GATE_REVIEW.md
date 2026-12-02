@@ -20,8 +20,8 @@
 
 | Entregable | Documento | Estado |
 |------------|-----------|--------|
-| Especificación de Requisitos de Software (ERS) | `docs/02-REQUIREMENTS/SOFTWARE_REQUIREMENTS_SPECIFICATION.md` | ✅ Revisado |
-| Casos de uso (diagramas UML + especificaciones textuales) | `docs/02-REQUIREMENTS/USE_CASES/` | ✅ Revisado |
+| Especificación de Requisitos de Software (ERS) | `docs/02-REQUIREMENTS/SOFTWARE_REQUIREMENT_ESPECIFICATION.md` | ✅ Revisado |
+| Casos de uso (diagramas UML + especificaciones textuales) | `docs/02-REQUIREMENTS/USE-CASES/` | ✅ Revisado |
 | Matriz de trazabilidad de requisitos | `docs/02-REQUIREMENTS/REQUIREMENT-TRACEABILITY_MATRIX.md` | ✅ Revisado |
 
 ---
