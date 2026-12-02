@@ -93,7 +93,7 @@ Sus responsabilidades son: terminación SSL/TLS (los clientes hablan HTTPS con N
 |----------|---------|
 | Tipo | Reverse proxy |
 | Puerto expuesto | 443 (HTTPS) |
-| Puerto interno | 8080 (HTTP hacia Spring Boot) |
+| Puerto interno | 8000 (HTTP hacia Spring Boot) |
 | Responsabilidades | Terminación SSL/TLS, enrutamiento REST, WebSocket upgrade |
 | Despliegue | Contenedor Docker, accesible desde la red LAN institucional |
 
@@ -106,7 +106,7 @@ Expone una API REST consumida por ambos clientes, gestiona autenticación y auto
 | Atributo | Detalle |
 |----------|---------|
 | Tipo | Monolito modular |
-| Puerto interno | 8080 |
+| Puerto interno | 8000 |
 | Módulos | M1 Pacientes, M2 Atención, M3 Referencia, M4 Historial, M5 Dashboard, M6 Notificaciones, M7 Seguridad, M8 Administración |
 | Autenticación | Spring Security + JWT (RS256) |
 | Auditoría | Hibernate Envers + audit_logs con HMAC-SHA256 |
@@ -172,7 +172,7 @@ FCM es el único componente externo al servidor local del instituto. Su uso impl
 |---|--------|---------|-----------|--------|-----------|-----------|
 | I1 | Angular Web App | Nginx | HTTPS | 443 | → | Transmisión cifrada de peticiones REST desde el cliente web |
 | I2 | Android App | Nginx | HTTPS | 443 | → | Transmisión cifrada de peticiones REST desde el cliente móvil |
-| I3 | Nginx | Spring Boot Backend | HTTP | 8080 | → | Reenvío interno de peticiones tras terminación SSL en el proxy |
+| I3 | Nginx | Spring Boot Backend | HTTP | 8000 | → | Reenvío interno de peticiones tras terminación SSL en el proxy |
 | I4 | Angular Web App | Spring Boot Backend (vía Nginx) | WebSocket / STOMP | 443 (upgrade) | ↔ | Canal bidireccional persistente para notificaciones en tiempo real web |
 | I5 | Spring Boot Backend | PostgreSQL 16 | JDBC (TCP) | 5432 | → | Lectura y escritura de todos los datos clínicos, usuarios y auditoría |
 | I6 | Spring Boot Backend | Redis 7 | RESP (TCP) | 6379 | → | Gestión de caché, blacklist de tokens JWT y control de rate limiting |
