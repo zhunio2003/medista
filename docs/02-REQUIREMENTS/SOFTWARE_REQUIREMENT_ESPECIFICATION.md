@@ -424,7 +424,7 @@ Este módulo permite configurar y mantener el sistema en operación. Es accesibl
  
 | ID | Requisito | Detalle |
 |----|-----------|---------|
-| RNF-20 | Escalabilidad de usuarios | El sistema debe soportar el crecimiento de la población estudiantil del instituto sin requerir cambios estructurales en la arquitectura, desde los 500 estudiantes actuales hasta miles de usuarios en el futuro. |
+| RNF-20 | Escalabilidad de usuarios | El sistema debe soportar el crecimiento de la población estudiantil del instituto sin requerir cambios estructurales en la arquitectura, desde los cientos de estudiantes actuales hasta miles de usuarios en el futuro. |
 | RNF-21 | Arquitectura preparada para escalar | La arquitectura de monolito modular debe estar diseñada de forma que sus módulos puedan extraerse como servicios independientes en el futuro si el crecimiento institucional lo requiere, sin necesidad de reescribir el sistema. |
  
 ### 4.6 Cumplimiento Normativo
