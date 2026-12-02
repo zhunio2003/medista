@@ -97,7 +97,7 @@ Esta decisión se tomó tras evaluar tres alternativas:
 
 - **Module-first laxo:** organización por carpetas sin restricciones de importación. Pragmático pero el aislamiento depende de la disciplina del desarrollador y se erosiona con el tiempo.
 - **Module-first con aislamiento `api/internal/`** *(seleccionado)*: cada módulo expone únicamente lo que está bajo `api/`. El resto es implementación privada. La regla se *enforce* automáticamente con tests de ArchUnit.
-- **Comunicación exclusiva por eventos:** desacoplamiento máximo, pero introduce complejidad de debugging y latencia que no se justifican para un sistema con un único usuario médico activo y aproximadamente 500 estudiantes.
+- **Comunicación exclusiva por eventos:** desacoplamiento máximo, pero introduce complejidad de debugging y latencia que no se justifican para un sistema con un único usuario médico activo y unos cientos de estudiantes.
 
 La opción seleccionada provee los beneficios del aislamiento modular sin la sobrecarga operacional del enfoque puramente basado en eventos, y permite enforzar la regla de aislamiento de forma automatizada en el pipeline de build.
 
@@ -700,7 +700,7 @@ Los controladores se separan por audiencia: `ClinicalHistoryController` para per
 
 **Responsabilidad.** Provee las consultas de agregación estadística del sistema y la generación de reportes en formato PDF y Excel. Sirve los KPIs del dashboard institucional, los datos para los gráficos cross-filtros de Chart.js y los reportes programados configurados en M8.
 
-**Entidades JPA gestionadas.** Ninguna. M5 consulta tablas clínicas mediante queries de agregación con projections. No requiere almacenamiento dedicado dado el volumen de datos del sistema (~500 pacientes).
+**Entidades JPA gestionadas.** Ninguna. M5 consulta tablas clínicas mediante queries de agregación con projections. No requiere almacenamiento dedicado dado el volumen de datos del sistema (cientos de pacientes).
 
 **Árbol de paquetes.**
 
