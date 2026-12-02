@@ -82,7 +82,7 @@ Las tablas de revisión de auditoría no están listadas en este documento — s
 
 **Módulos sin tablas propias:**
 - **M4 — Historial Clínico:** Consultas de solo lectura sobre `medical_attendances`, `diagnoses` y `physical_exam_findings`, filtradas por `patient_id`.
-- **M5 — Dashboard Estadístico:** Consultas de agregación sobre tablas clínicas existentes. No requiere almacenamiento dedicado con el volumen de datos actual (~500 pacientes).
+- **M5 — Dashboard Estadístico:** Consultas de agregación sobre tablas clínicas existentes. No requiere almacenamiento dedicado con el volumen de datos actual (cientos de pacientes).
 
 ---
 
