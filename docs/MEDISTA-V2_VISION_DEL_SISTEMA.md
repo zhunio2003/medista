@@ -409,7 +409,7 @@ El decano puede combinar múltiples filtros simultáneamente:
 - **Servidor:** Local del instituto (por ahora).
 - **Base de datos:** Independiente y separada del sistema académico del instituto.
 - **Arquitectura:** Monolito modular, preparado para escalar a nube si se necesita.
-- **Escalabilidad:** Diseñado para soportar de 500 a miles de usuarios sin cambios estructurales.
+- **Escalabilidad:** Diseñado para soportar desde cientos hasta miles de usuarios sin cambios estructurales.
 
 ---
 
