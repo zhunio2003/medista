@@ -122,7 +122,7 @@ Servicio externo de Firebase Cloud Messaging gestionado íntegramente por Google
 
 ### 4.1 Artefactos en el Servidor Local
 
-Todos los artefactos del servidor se despliegan como contenedores Docker orquestados mediante un único archivo `docker-compose.yml` ubicado en `infrastructure/docker-compose.yml` del repositorio.
+Todos los artefactos del servidor se despliegan como contenedores Docker orquestados mediante un único archivo `docker-compose.yml` ubicado en la raíz del repositorio.
 
 | # | Artefacto | Contenedor | Imagen base | Puerto interno | Descripción |
 |---|-----------|-----------|-------------|----------------|-------------|
@@ -276,19 +276,19 @@ Esta sección describe cómo se materializa el despliegue en los escenarios oper
    git clone https://github.com/[org]/medista.git
 
 2. Configurar variables de entorno:
-   cp infrastructure/.env.example infrastructure/.env
+   cp .env.example .env
    # Editar: credenciales de BD, clave JWT, credenciales FCM, etc.
 
 3. Construir imágenes y levantar contenedores:
-   docker compose -f infrastructure/docker-compose.yml up -d --build
+   docker compose up -d --build
 
 4. Flyway ejecuta automáticamente las migraciones de base de datos al iniciar el backend.
 
 5. Verificar estado de todos los contenedores:
-   docker compose -f infrastructure/docker-compose.yml ps
+   docker compose ps
 
 6. Cargar catálogo CIE-10 (script de carga masiva):
-   docker exec medista-app java -jar /scripts/load-cie10.jar
+   docker exec backend_medista java -jar /scripts/load-cie10.jar
 ```
 
 ### Escenario 2 — Actualización del Sistema (Nueva Versión)
@@ -298,12 +298,12 @@ Esta sección describe cómo se materializa el despliegue en los escenarios oper
    git pull origin main
 
 2. Reconstruir solo el contenedor afectado (generalmente el backend):
-   docker compose -f infrastructure/docker-compose.yml up -d --build app
+   docker compose up -d --build backend_medista
 
 3. Flyway detecta y aplica automáticamente las nuevas migraciones pendientes.
 
 4. Verificar logs del backend para confirmar arranque exitoso:
-   docker compose logs -f app
+   docker compose logs -f backend_medista
 ```
 
 ### Escenario 3 — Instalación de la App Android (Estudiante)
