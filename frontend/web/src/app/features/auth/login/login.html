@@ -53,22 +53,21 @@
               autocomplete="current-password"
             >
             <!--
-+              Botón del ojo. type="button" es CLAVE: sin él, dentro de un
-+              <form> un botón es "submit" y enviaría el formulario.
-+              aria-pressed le dice al lector de pantalla si está activo.
-+            -->
+              Botón del ojo. type="button" es CLAVE: sin él, dentro de un
+              <form> un botón es "submit" y enviaría el formulario.
+              aria-pressed le dice al lector de pantalla si está activo.
+            -->
             <button
               type="button"
               matIconSuffix
               mat-icon-button
               class="login-field__toggle"
-              click)="togglePassword()"
+              (click)="togglePassword()"
               [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
               [attr.aria-pressed]="showPassword()"
             >
-             <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" />
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" />
             </button>
-
           </mat-form-field>
 
           <div class="login-forgot">
