@@ -153,11 +153,13 @@ $stack-below: 900px;
   &.mat-focused &__icon {
     color: var(--color-primary);
   }
-}
 
+  // Botón del ojo (mostrar/ocultar contraseña). Un pequeño margen derecho
+  // para que no quede pegado al borde del campo.
   &__toggle {
     margin-right: var(--spacing-1);
   }
+}
 
 .login-forgot {
   text-align: right;
