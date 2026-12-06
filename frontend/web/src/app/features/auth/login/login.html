@@ -28,28 +28,44 @@
           <p class="login-subtitle">Ingresa tus credenciales institucionales para continuar</p>
         </header>
 
-        <form class="login-form">
+        <!--
+          [formGroup] conecta este <form> con this.form del .ts.
+          (ngSubmit) llama a onSubmit() al pulsar el botón o Enter.
+          novalidate apaga los globos de error nativos del navegador:
+          los mensajes los muestra Material con <mat-error>.
+        -->
+        <form class="login-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
 
-          <mat-form-field appearance="outline" class="login-field">
+          <mat-form-field appearance="outline" class="login-field" hideRequiredMarker>
             <mat-label>Correo institucional</mat-label>
             <!-- matIconPrefix: Material coloca el icono dentro del borde, a la izquierda. -->
             <app-icon matIconPrefix name="mail" class="login-field__icon" />
             <input
               matInput
               type="email"
-              placeholder="usuario@tecazuay.edu.ec"
+              formControlName="email"
+              [placeholder]="'usuario@' + domain"
               autocomplete="username"
               inputmode="email"
               spellcheck="false"
             >
+            <!-- Un solo mensaje a la vez, del más básico al más específico. -->
+            @if (form.controls.email.hasError('required')) {
+              <mat-error>Ingresa tu correo institucional</mat-error>
+            } @else if (form.controls.email.hasError('email')) {
+              <mat-error>Revisa el formato del correo</mat-error>
+            } @else if (form.controls.email.hasError('pattern')) {
+              <mat-error>Usa tu correo &#64;{{ domain }}</mat-error>
+            }
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="login-field">
+          <mat-form-field appearance="outline" class="login-field" hideRequiredMarker>
             <mat-label>Contraseña</mat-label>
             <app-icon matIconPrefix name="lock" class="login-field__icon" />
             <input
               matInput
               [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
               autocomplete="current-password"
             >
             <!--
@@ -68,6 +84,9 @@
             >
               <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" />
             </button>
+            @if (form.controls.password.hasError('required')) {
+              <mat-error>Ingresa tu contraseña</mat-error>
+            }
           </mat-form-field>
 
           <div class="login-forgot">
