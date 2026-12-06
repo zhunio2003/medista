@@ -26,7 +26,7 @@ export type IconName = 'mail' | 'lock' | 'eye' | 'eye-off';
   // OnPush: el icono solo se vuelve a dibujar si cambian sus inputs.
   changeDetection: ChangeDetectionStrategy.OnPush,
   // El host (<app-icon>) se comporta como una caja en línea del tamaño del SVG.
-  host: {style: 'display:inline-flew; line-height:0'},
+  host: {style: 'display:inline-flex; line-height:0'},
   template: `
   <svg
       xmlns="http://www.w3.org/2000/svg"
