@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,4 +21,13 @@ import { IconComponent } from '../../../shared/components/icon/icon';
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
-export class LoginComponent {}
+export class LoginComponent {
+  // ¿Se ve la contraseña? Empieza oculta. Es un signal: al cambiar,
+  // el HTML que lo lee (type del input, icono del ojo) se actualiza solo.
+  readonly showPassword = signal(false);
+
+  // El botón del ojo alterna entre mostrar y ocultar.
+  togglePassword(): void {
+    this.showPassword.update((visible) => !visible);
+  }
+}
