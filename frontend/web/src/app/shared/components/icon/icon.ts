@@ -67,7 +67,7 @@ export type IconName = 'email' | 'lock' | 'eye' | 'eye-off';
   `,
 })
 
-export class IconCamponent {
+export class IconComponent {
   /** Qué icono dibujar. Obligatorio. */
   readonly name= input.required<IconName>();
 
