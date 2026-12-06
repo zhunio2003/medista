@@ -13,7 +13,7 @@ import { IconComponent } from '../../../shared/components/icon/icon';
  * lugar. El backend vuelve a validarlo: esta comprobación es solo para avisar
  * antes de enviar, nunca la única barrera.
  */
-export const INSTITUTIONAL_DOMAIN = 'tecazuay.edu.ec';
+export const INSTITUTIONAL_DOMAIN = 'institucion.edu.ec';
 
 @Component({
   selector: 'app-login',

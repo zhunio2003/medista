@@ -51,11 +51,11 @@ describe('LoginComponent', () => {
   it('rechaza correos de otro dominio', () => {
     type('input[type=email]', 'ana@gmail.com');
     submit();
-    expect(errors()).toContain('Usa tu correo @tecazuay.edu.ec');
+    expect(errors()).toContain('Usa tu correo @institucion.edu.ec');
   });
 
   it('acepta el correo institucional (sin importar mayúsculas)', () => {
-    type('input[type=email]', 'Ana.Perez@TECAZUAY.edu.ec');
+    type('input[type=email]', 'Ana.Perez@INSTITUCION.edu.ec');
     type('input[formcontrolname=password]', 'secreto');
     submit();
     expect(errors()).toEqual([]);
