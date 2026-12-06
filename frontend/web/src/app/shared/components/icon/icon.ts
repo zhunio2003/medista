@@ -19,7 +19,7 @@
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 
 /** Nombres válidos. Si escribes uno que no existe, TypeScript te avisa. */
-export type IconName = 'email' | 'lock' | 'eye' | 'eye-off';
+export type IconName = 'mail' | 'lock' | 'eye' | 'eye-off';
 
 @Component({
   selector: 'app-icon',
