@@ -15,7 +15,7 @@ describe('App', () => {
 
   it('se crea', () => {
     const fixture = TestBed.createComponent(App);
-    expect(fixture.componentInstance).toBeTrue();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('tiene un router-outlet', () => {
