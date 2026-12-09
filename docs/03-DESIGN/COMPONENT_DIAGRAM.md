@@ -34,7 +34,46 @@ Este documento especifica la arquitectura de componentes de MEDISTA. Define los 
 
 El sistema está compuesto por **siete componentes**: dos clientes (web y móvil), un proxy inverso, un backend central, dos motores de almacenamiento, y un servicio externo de mensajería. Todos los componentes internos se despliegan en el servidor local del instituto mediante Docker Compose. El único componente externo al servidor es Firebase Cloud Messaging, gestionado por Google.
 
-El diagrama visual de componentes se encuentra en el archivo `docs/02-DESIGN/diagrams/component-diagram.png` del repositorio.
+El diagrama visual de componentes se muestra a continuación en formato Mermaid, renderizable directamente en GitHub y en cualquier visor Markdown compatible. Los identificadores `C1`–`C7` corresponden al inventario de la sección 2 y `I1`–`I8` a las interfaces de la sección 4.
+
+```mermaid
+flowchart LR
+    subgraph CLIENTES["Clientes"]
+        C1["C1 · Angular Web App<br/>Angular 19 · NgRx Signals"]
+        C2["C2 · Android App<br/>Kotlin nativo"]
+    end
+
+    subgraph SERVIDOR["Servidor local del instituto · Docker Compose"]
+        C3["C3 · Nginx Reverse Proxy<br/>Terminación SSL"]
+        C4["C4 · Spring Boot Backend<br/>Java 21 · Spring Boot 4.0"]
+        C5[("C5 · PostgreSQL 16<br/>Datos clínicos y auditoría")]
+        C6[("C6 · Redis 7<br/>Caché · blacklist JWT · rate limit")]
+    end
+
+    subgraph GOOGLE["Infraestructura de Google"]
+        C7["C7 · Firebase Cloud Messaging<br/>FCM HTTP v1 API"]
+    end
+
+    C1 -- "I1 · HTTPS/REST :443" --> C3
+    C2 -- "I2 · HTTPS/REST :443" --> C3
+    C1 <-. "I4 · WebSocket/STOMP :443" .-> C3
+    C3 -- "I3 · HTTP :8000" --> C4
+    C4 -- "I5 · JDBC :5432" --> C5
+    C4 -- "I6 · RESP :6379" --> C6
+    C4 -- "I7 · HTTPS :443" --> C7
+    C7 -- "I8 · FCM push" --> C2
+
+    classDef client fill:#E3F2FD,stroke:#1565C0,color:#0D47A1
+    classDef infra fill:#E8F5E9,stroke:#2E7D32,color:#1B5E20
+    classDef store fill:#FFF8E1,stroke:#F9A825,color:#5D4037
+    classDef ext fill:#FCE4EC,stroke:#AD1457,color:#880E4F
+    class C1,C2 client
+    class C3,C4 infra
+    class C5,C6 store
+    class C7 ext
+```
+
+> La línea punteada (I4) indica el canal WebSocket bidireccional, que atraviesa Nginx mediante *upgrade* de conexión hasta el backend. PostgreSQL y Redis no exponen puertos fuera de la red Docker interna.
 
 ---
 
