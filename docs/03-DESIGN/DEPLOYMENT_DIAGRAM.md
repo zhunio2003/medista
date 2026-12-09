@@ -40,7 +40,57 @@ El sistema opera sobre **cuatro nodos**: el servidor local del instituto (que al
 
 La comunicación entre nodos externos (clientes) y el servidor se realiza exclusivamente a través de HTTPS sobre la red LAN institucional. Ningún componente de almacenamiento (PostgreSQL, Redis) está expuesto fuera de la red Docker interna.
 
-El diagrama visual de despliegue se encuentra en el archivo `docs/02-DESIGN/diagrams/deployment-diagram.png` del repositorio.
+El diagrama visual de despliegue se muestra a continuación en formato Mermaid. Los identificadores `N1`–`N4` corresponden al inventario de nodos (sección 2), `A1`–`A8` a los artefactos (sección 4) y `C1`–`C5` a los canales entre nodos (sección 5). Refleja la topología objetivo de producción; el estado actual de desarrollo se describe en la sección 6.2.
+
+```mermaid
+flowchart TB
+    subgraph N2["N2 · PC / Laptop Institucional"]
+        A7["A7 · Angular SPA<br/>(browser)"]
+    end
+
+    subgraph N3["N3 · Dispositivo Android del Estudiante"]
+        A8["A8 · MEDISTA Android App<br/>APK firmado"]
+    end
+
+    subgraph N1["N1 · Servidor Local del Instituto"]
+        subgraph NET["medista-network · Docker bridge"]
+            A1["A1 · nginx<br/>:443 expuesto a LAN"]
+            A2["A2 · backend_medista<br/>Spring Boot · :8000"]
+            A3[("A3 · postgres_medista<br/>:5432")]
+            A4[("A4 · redis_medista<br/>:6379")]
+            A5["A5 · prometheus_medista<br/>:9090"]
+            A6["A6 · grafana_medista<br/>:3000 · solo admin"]
+        end
+    end
+
+    subgraph N4["N4 · Infraestructura Google"]
+        FCM["Firebase Cloud Messaging"]
+    end
+
+    A7 -- "C1 · HTTPS/REST :443" --> A1
+    A7 <-. "C2 · WebSocket/STOMP :443" .-> A1
+    A8 -- "C3 · HTTPS/REST :443" --> A1
+    A1 -- "HTTP :8000" --> A2
+    A2 -- "JDBC :5432" --> A3
+    A2 -- "RESP :6379" --> A4
+    A5 -- "scrape /actuator/prometheus" --> A2
+    A6 -- "consulta métricas" --> A5
+    A2 -- "C4 · HTTPS FCM v1 :443" --> FCM
+    FCM -- "C5 · FCM push" --> A8
+
+    classDef client fill:#E3F2FD,stroke:#1565C0,color:#0D47A1
+    classDef app fill:#E8F5E9,stroke:#2E7D32,color:#1B5E20
+    classDef store fill:#FFF8E1,stroke:#F9A825,color:#5D4037
+    classDef mon fill:#EDE7F6,stroke:#5E35B1,color:#311B92
+    classDef ext fill:#FCE4EC,stroke:#AD1457,color:#880E4F
+    class A7,A8 client
+    class A1,A2 app
+    class A3,A4 store
+    class A5,A6 mon
+    class FCM ext
+```
+
+> Solo `nginx` (A1) cruza el límite de `medista-network`; el resto de contenedores no publica puertos hacia la LAN. El único tráfico saliente a internet es C4 hacia FCM.
 
 ---
 
