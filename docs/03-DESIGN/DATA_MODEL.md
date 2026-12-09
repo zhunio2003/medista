@@ -496,6 +496,115 @@ Registros de configuración para la generación automática programada de report
 
 ## 5. Relaciones Principales
 
+El siguiente diagrama entidad-relación, en formato Mermaid, resume las claves primarias y foráneas de cada tabla y la cardinalidad de cada relación. Complementa a la imagen `diagram/data-model.jpg` y se mantiene en texto para poder versionarlo junto con este documento. Las columnas no clave se detallan en la sección 4.
+
+```mermaid
+erDiagram
+    users ||--o| patients : "cuenta de estudiante"
+    careers ||--o{ patients : "matricula"
+    patients ||--|| patient_background : "antecedentes"
+    patients ||--o{ medical_attendances : "recibe"
+    users ||--o{ medical_attendances : "attended_by"
+    medical_attendances ||--|{ physical_exam_findings : "9 sistemas"
+    medical_attendances ||--o| obstetric_emergency : "condicional"
+    medical_attendances ||--o{ attendance_corrections : "corrige"
+    medical_attendances ||--o{ complementary_exams : "solicita"
+    medical_attendances ||--|{ diagnoses : "diagnostica"
+    medical_attendances ||--o| medical_referrals : "genera"
+    medical_referrals ||--|{ referral_diagnoses : "comunica"
+    cie10_codes ||--o{ diagnoses : "codifica"
+    cie10_codes ||--o{ referral_diagnoses : "codifica"
+    health_establishments ||--o{ medical_referrals : "recibe"
+    users ||--o{ notifications : "recipient_id"
+    users ||--o{ audit_logs : "user_id"
+    users |o--o{ backup_logs : "requested_by"
+    users ||--o{ notification_thresholds : "updated_by"
+    users ||--o{ automatic_reports : "updated_by"
+
+    users {
+        BIGSERIAL id PK
+    }
+    patients {
+        BIGSERIAL id PK
+        BIGINT user_id FK "UNIQUE, NULL"
+        BIGINT career_id FK
+    }
+    patient_background {
+        BIGSERIAL id PK
+        BIGINT patient_id FK "UNIQUE"
+        BIGINT updated_by FK
+    }
+    careers {
+        BIGSERIAL id PK
+    }
+    medical_attendances {
+        BIGSERIAL id PK
+        BIGINT patient_id FK
+        BIGINT attended_by FK
+    }
+    attendance_corrections {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK
+        BIGINT created_by FK
+    }
+    physical_exam_findings {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK
+    }
+    obstetric_emergency {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK "UNIQUE"
+    }
+    complementary_exams {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK
+    }
+    diagnoses {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK
+        BIGINT cie10_code_id FK
+    }
+    cie10_codes {
+        BIGSERIAL id PK
+    }
+    medical_referrals {
+        BIGSERIAL id PK
+        BIGINT medical_attendance_id FK "UNIQUE"
+        BIGINT health_establishment_id FK
+        BIGINT referred_by FK
+    }
+    referral_diagnoses {
+        BIGSERIAL id PK
+        BIGINT referral_id FK
+        BIGINT cie10_code_id FK
+    }
+    health_establishments {
+        BIGSERIAL id PK
+    }
+    notifications {
+        BIGSERIAL id PK
+        BIGINT recipient_id FK
+    }
+    notification_thresholds {
+        BIGSERIAL id PK
+        BIGINT updated_by FK
+    }
+    automatic_reports {
+        BIGSERIAL id PK
+        BIGINT updated_by FK
+    }
+    audit_logs {
+        BIGSERIAL id PK
+        BIGINT user_id FK
+    }
+    backup_logs {
+        BIGSERIAL id PK
+        BIGINT requested_by FK "NULL"
+    }
+```
+
+> Para no saturar el diagrama se omiten las relaciones de trazabilidad hacia `users` en `patient_background.updated_by`, `attendance_corrections.created_by` y `medical_referrals.referred_by`; las columnas sí aparecen en cada entidad.
+
 | Relación | Tipo | Descripción |
 |----------|------|-------------|
 | `users` → `patients` | 1:1 opcional | Un usuario estudiante tiene exactamente un registro de paciente. Un paciente puede existir sin cuenta de usuario (aún no activada). Un usuario médico no tiene registro de paciente. |
