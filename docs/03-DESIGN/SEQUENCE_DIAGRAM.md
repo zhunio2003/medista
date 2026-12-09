@@ -33,6 +33,11 @@
    - 6.2 [Participantes](#62-participantes)
    - 6.3 [Diagrama](#63-diagrama)
    - 6.4 [Notas Técnicas](#64-notas-técnicas)
+7. [Flujo 5 — Notificación Push al Estudiante (FCM)](#7-flujo-5--notificación-push-al-estudiante-fcm)
+   - 7.1 [Descripción del Flujo](#71-descripción-del-flujo)
+   - 7.2 [Participantes](#72-participantes)
+   - 7.3 [Diagrama](#73-diagrama)
+   - 7.4 [Notas Técnicas](#74-notas-técnicas)
 
 ---
 
@@ -40,9 +45,9 @@
 
 Este documento especifica los diagramas de secuencia de los flujos principales de MEDISTA. Cada diagrama muestra cómo interactúan los componentes del sistema en el tiempo para completar una operación específica: qué actores y componentes participan, en qué orden se producen las llamadas, qué datos se intercambian y qué decisiones condicionales ocurren en cada flujo.
 
-Los diagramas cubren los cuatro flujos de mayor complejidad técnica del sistema, seleccionados por involucrar múltiples componentes de infraestructura, decisiones condicionales no triviales y mecanismos de seguridad que deben quedar explicitados para guiar la implementación.
+Los diagramas cubren los cinco flujos de mayor complejidad técnica del sistema, seleccionados por involucrar múltiples componentes de infraestructura, decisiones condicionales no triviales y mecanismos de seguridad que deben quedar explicitados para guiar la implementación.
 
-Los diagramas visuales generados a partir de estos fuentes Mermaid se encuentran en `docs/03-DESIGN/diagrams/` del repositorio.
+Los diagramas están escritos en Mermaid dentro de este mismo documento, de modo que GitHub y cualquier visor Markdown compatible los renderizan directamente sin archivos de imagen adicionales.
 
 ---
 
@@ -441,6 +446,74 @@ sequenceDiagram
 - **Nginx WebSocket upgrade:** Nginx debe estar configurado con los headers `Upgrade` y `Connection` para elevar el protocolo HTTP a WebSocket. Sin esta configuración, el proxy cierra la conexión y el handshake falla.
 - **Persistencia para usuarios desconectados:** Toda notificación se persiste en la tabla `notifications` antes de intentar el envío por WebSocket. Si el usuario no está conectado en ese momento, la notificación permanece en base de datos con `is_read = false` y se muestra al usuario cuando se conecte o refresque la aplicación.
 - **Marcado como leída:** Al recibir y mostrar la notificación, Angular realiza automáticamente un `PATCH /api/notifications/{id}/read` para actualizar el estado en base de datos. Este request sí es HTTP REST estándar, no WebSocket.
+
+
+---
+
+## 7. Flujo 5 — Notificación Push al Estudiante (FCM)
+
+### 7.1 Descripción del Flujo
+
+Cuando el backend genera una notificación dirigida a un estudiante (por ejemplo, tras registrarse una atención médica o una referencia), la persiste en la tabla `notifications` y la despacha a su dispositivo Android a través de Firebase Cloud Messaging. Es el equivalente móvil del Flujo 4: la web recibe notificaciones por WebSocket/STOMP y el móvil por FCM (interfaces I7 e I8 del diagrama de componentes).
+
+### 7.2 Participantes
+
+| Participante | Rol en el flujo |
+|---|---|
+| `NotificationService` | Crea la notificación, la persiste y solicita el envío push |
+| PostgreSQL | Almacena la notificación con `is_read = false` |
+| Firebase Cloud Messaging | Servicio externo de Google que entrega el mensaje al dispositivo |
+| Android App | Recibe el mensaje a través de `FirebaseMessagingService` |
+| Nginx (Reverse Proxy) | Punto de entrada cuando la app consulta o marca la notificación |
+| `NotificationController` | Expone los endpoints REST de notificaciones |
+
+### 7.3 Diagrama
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant NotSvc as NotificationService
+    participant DB as PostgreSQL
+    participant FCM as Firebase Cloud Messaging
+    participant Android as Android App
+    participant Nginx as Nginx (Reverse Proxy)
+    participant NotCtrl as NotificationController
+
+    Note over NotSvc: Evento de dominio dirigido a un estudiante
+    NotSvc->>DB: INSERT INTO notifications (recipient_id, type, ..., is_read=false)
+    DB-->>NotSvc: notificationId
+
+    NotSvc->>FCM: POST /v1/projects/{id}/messages:send (OAuth2, token del dispositivo)
+    alt Envío aceptado
+        FCM-->>NotSvc: 200 OK (message name)
+    else Token inválido o no registrado
+        FCM-->>NotSvc: 404 UNREGISTERED / 400 INVALID_ARGUMENT
+        Note over NotSvc: La notificación queda en BD; se mostrará al abrir la app
+    end
+
+    FCM-)Android: Entrega del mensaje (FCM Protocol)
+    alt App en background
+        Android->>Android: notificación del sistema Android
+    else App en foreground
+        Android->>Android: FirebaseMessagingService muestra aviso in-app
+    end
+
+    Android->>Nginx: PATCH /api/notifications/{id}/read (Bearer token)
+    Nginx->>NotCtrl: HTTP interno
+    NotCtrl->>NotSvc: marcarComoLeida(notificationId)
+    NotSvc->>DB: UPDATE notifications SET is_read=true WHERE id = ?
+    DB-->>NotSvc: OK
+    NotSvc-->>NotCtrl: OK
+    NotCtrl-->>Nginx: 200 OK
+    Nginx-->>Android: 200 OK
+```
+
+### 7.4 Notas Técnicas
+
+- **Persistir antes de enviar:** igual que en el Flujo 4, la notificación se guarda primero en `notifications`. Un fallo de FCM no pierde la notificación; la app la obtiene vía REST al abrirse.
+- **Envío asíncrono:** la llamada a FCM sale del servidor hacia internet (canal C4 del diagrama de despliegue) y no debe bloquear la transacción que originó el evento.
+- **Tramo sin control:** la entrega de FCM al dispositivo (I8) la gestiona Google; el backend solo conoce si FCM aceptó el mensaje, no si el usuario lo vio.
+- **Marcado como leída:** se hace con el mismo endpoint REST que usa la web, por lo que el estado es único para ambos clientes.
 
 ---
 
