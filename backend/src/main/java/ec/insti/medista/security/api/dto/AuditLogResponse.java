@@ -1,5 +1,5 @@
 package ec.insti.medista.security.api.dto;
 
-public class AuditLogResponse {
+public record AuditLogResponse() {
 
 }
