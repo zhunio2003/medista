@@ -39,7 +39,7 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - medista_postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -56,7 +56,7 @@ services:
     ports:
       - "127.0.0.1:6380:6379"
     volumes:
-      - medista_redis_data:/data
+      - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
       interval: 10s
@@ -73,7 +73,7 @@ services:
       - "127.0.0.1:9091:9090"
     volumes:
       - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
-      - medista_prometheus_data:/prometheus
+      - prometheus_data:/prometheus
     
   # ===== GRAFANA =====
   grafana_medista:
@@ -85,14 +85,14 @@ services:
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
     volumes:
-      - medista_grafana_data:/var/lib/grafana
+      - grafana_data:/var/lib/grafana
     depends_on:
       - prometheus_medista
   
 
 volumes:
-  medista_postgres_data:
-  medista_redis_data:
-  medista_prometheus_data:
-  medista_grafana_data:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
     
