@@ -8,8 +8,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageConversionException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import ec.insti.medista.common.dto.ErrorResponse.FieldErrorDetail;
@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.nio.file.AccessDeniedException;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -59,6 +58,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
         return build(HttpStatus.FORBIDDEN, "No tiene permisos para este recurso", request, null);
+    }
+
+    /**
+     * Login fallido: correo inexistente (UsernameNotFoundException) o contraseña
+     * incorrecta (BadCredentialsException). Ambas heredan de AuthenticationException.
+     *
+     * El mensaje es siempre el mismo y nunca se usa ex.getMessage(): si la respuesta
+     * distinguiera los dos casos, un atacante podría enumerar qué correos existen
+     * (API_CONTRACT §4.1.1, 401).
+     */
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex, HttpServletRequest request) {
+        return build(HttpStatus.UNAUTHORIZED, "Credenciales inválidas", request, null);
     }
 
     @ExceptionHandler(Exception.class)
