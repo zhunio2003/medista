@@ -3,6 +3,7 @@ package ec.insti.medista.security.internal.service.impl;
 import java.util.Optional;
 
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -51,6 +52,10 @@ public class AuthenticationServiceImpl implements AuthenticationService, UserDet
 
         if (!passwordEncoder.matches(request.password(),userEncontrado.getPassword())) {
             throw new BadCredentialsException("Credenciales inválidas");
+        }
+
+        if (!userEncontrado.isEnabled()) {
+            throw new DisabledException("Usuario deshabilitado");
         }
 
         String accessToken = jwtTokenProvider.generateAccessToken(userEncontrado);
