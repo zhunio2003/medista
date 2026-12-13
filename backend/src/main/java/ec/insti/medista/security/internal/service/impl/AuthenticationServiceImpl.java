@@ -25,7 +25,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     private final UserRepository userRepository;
     private final JwtTokenProvider jwtTokenProvider;
-    private final JwtBlacklistService jwtBlackistService;
+    private final JwtBlacklistService jwtBlacklistService;
     private final PasswordEncoder passwordEncoder;
     private final UserDetailsService userDetailsService;
 
@@ -55,8 +55,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     public void logout(LogoutRequest request) {
         
-        jwtBlackistService.blacklistToken(request.accessToken());
-        jwtBlackistService.blacklistToken(request.refreshToken());
+        jwtBlacklistService.blacklistToken(request.accessToken());
+        jwtBlacklistService.blacklistToken(request.refreshToken());
         
     }
 
@@ -64,7 +64,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     public RefreshTokenResponse refresh(RefreshTokenRequest request) {
         
         if (!jwtTokenProvider.validateToken(request.refreshToken()) ||
-            jwtBlackistService.isBlacklisted(request.refreshToken()) ||
+            jwtBlacklistService.isBlacklisted(request.refreshToken()) ||
             !jwtTokenProvider.extractClaim(request.refreshToken(), "type").equals("refresh")) {
             throw new JwtException("TOKEN INVALIDO");
         }
@@ -76,7 +76,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         String accessToken = jwtTokenProvider.generateAccessToken(userEncontrado);
         String refreshToken = jwtTokenProvider.generateRefreshToken(userEncontrado);
 
-        jwtBlackistService.blacklistToken(request.refreshToken());
+        jwtBlacklistService.blacklistToken(request.refreshToken());
 
         return RefreshTokenResponse.builder()
                 .accessToken(accessToken)
