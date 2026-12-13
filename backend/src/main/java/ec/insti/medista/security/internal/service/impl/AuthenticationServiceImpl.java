@@ -1,12 +1,9 @@
 package ec.insti.medista.security.internal.service.impl;
 
-import java.util.Optional;
-
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +13,6 @@ import ec.insti.medista.security.api.dto.request.LogoutRequest;
 import ec.insti.medista.security.api.dto.request.RefreshTokenRequest;
 import ec.insti.medista.security.api.dto.response.LoginResponse;
 import ec.insti.medista.security.api.dto.response.RefreshTokenResponse;
-import ec.insti.medista.security.internal.entity.User;
 import ec.insti.medista.security.internal.repository.UserRepository;
 import ec.insti.medista.security.internal.service.impl.jwt.JwtBlacklistService;
 import ec.insti.medista.security.internal.service.impl.jwt.JwtTokenProvider;
@@ -25,30 +21,18 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class AuthenticationServiceImpl implements AuthenticationService, UserDetailsService {
+public class AuthenticationServiceImpl implements AuthenticationService {
 
     private final UserRepository userRepository;
     private final JwtTokenProvider jwtTokenProvider;
     private final JwtBlacklistService jwtBlackistService;
     private final PasswordEncoder passwordEncoder;
-
-    // Username is email
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-
-        Optional<User> userOptional = userRepository.findByEmail(username);
-        
-        if (userOptional.isEmpty()) {
-            throw new UsernameNotFoundException("Email no encontrado " + username);
-        }
-        return userOptional.get();
-
-    }
+    private final UserDetailsService userDetailsService;
 
     @Override
     public LoginResponse login(LoginRequest request) {
 
-        UserDetails userEncontrado = loadUserByUsername(request.email());
+        UserDetails userEncontrado = userDetailsService.loadUserByUsername(request.email());
 
         if (!passwordEncoder.matches(request.password(),userEncontrado.getPassword())) {
             throw new BadCredentialsException("Credenciales inválidas");
@@ -87,7 +71,7 @@ public class AuthenticationServiceImpl implements AuthenticationService, UserDet
 
         String username = jwtTokenProvider.extractUsername(request.refreshToken());
 
-        UserDetails userEncontrado = loadUserByUsername(username);
+        UserDetails userEncontrado = userDetailsService.loadUserByUsername(username);
 
         String accessToken = jwtTokenProvider.generateAccessToken(userEncontrado);
         String refreshToken = jwtTokenProvider.generateRefreshToken(userEncontrado);
