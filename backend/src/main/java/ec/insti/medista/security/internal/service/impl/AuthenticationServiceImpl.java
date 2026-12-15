@@ -33,8 +33,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.email(), request.password())
         );
-        // desde aquí, 'variable' ya es de tipo User y no es null
-        User user = (User) authentication.getPrincipal();
+
+        if(!(authentication.getPrincipal() instanceof User user)) {
+            throw new IllegalStateException("El principal autenticado no es la entidad User; revisar la configuración de UserDetailsService");
+        }
 
         return LoginResponse.builder()
                 .accessToken(jwtTokenProvider.generateAccessToken(user))
