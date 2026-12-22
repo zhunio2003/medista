@@ -863,18 +863,18 @@ Las tablas `_aud` **no están listadas en el Inventario de Entidades** de este d
 | `medical_referrals` | `medical_referrals_aud` | Las referencias médicas son actos clínicos formales — cualquier cambio de estado debe quedar registrado. |
 | `users` | `users_aud` | Cambios en roles y estado de cuentas deben ser trazables para cumplimiento de la LOPDP. |
 | `notification_thresholds` | `notification_thresholds_aud` | Los umbrales son configuración crítica del sistema — se audita quién los modificó y cuándo. |
+| `careers` | `careers_aud` | Catálogo usado en reportes y filtros — se audita quién lo crea, renombra o desactiva. |
 
 ---
 
 ### Qué genera Envers por cada tabla auditada
 
-Por cada tabla en la lista anterior, Envers produce una tabla `*_aud` con las mismas columnas que la tabla original más tres columnas adicionales:
+Por cada tabla en la lista anterior, Envers produce una tabla `*_aud` con las mismas columnas que la tabla original más dos columnas adicionales:
 
 | Columna adicional | Tipo | Descripción |
 |-------------------|------|-------------|
 | `rev` | `INTEGER` | Número de revisión — clave foránea a `revinfo.rev` |
 | `revtype` | `SMALLINT` | Tipo de operación: `0` = INSERT, `1` = UPDATE, `2` = DELETE |
-| `rev_end` | `INTEGER` | Número de revisión en que esta versión fue reemplazada — nulo si es la versión vigente |
 
 ---
 
