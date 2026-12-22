@@ -335,7 +335,7 @@ medista/
 │       │       └── internal/       #   implementación privada
 │       ├── main/resources/
 │       │   ├── application.yml
-│       │   └── db/migration/       # migraciones Flyway (V1…V25)
+│       │   └── db/migration/       # migraciones Flyway (V1…V26)
 │       └── test/                   # tests unitarios y de integración
 ├── frontend/
 │   └── web/                        # panel web — Angular 20
