@@ -73,7 +73,7 @@ Está pensado para el departamento médico de cualquier institución educativa, 
 | **Decano / Administrador** | Web | Ve dashboards y reportes **agregados** (nunca expedientes individuales), gestiona usuarios y catálogos. |
 | **Estudiante** | App móvil | Consulta en solo lectura sus propias atenciones y recibe notificaciones. |
 
-> **Estado:** en desarrollo. La fase de requisitos y diseño está cerrada (ver [`docs/`](docs/)); la implementación avanza por módulos empezando por M7 (Seguridad) y M1 (Pacientes).
+> **Estado:** en desarrollo. La fase de requisitos y diseño está cerrada (ver [`docs/`](docs/)); la implementación avanza por módulos empezando por M7 (Seguridad) y M1 (Pacientes). El detalle está en el [roadmap](#roadmap), actualizado el 2026-12-22.
 
 ## Capturas de Pantalla
 
@@ -473,14 +473,14 @@ La configuración de Nginx y el pipeline de CI/CD (`.github/workflows/`) están 
 - [x] Fase 2 — Diseño (modelo de datos, contrato de API, diagramas, ADRs, design system)
 - [x] Esquema de base de datos con migraciones Flyway
 - [ ] M7 — Seguridad: login, refresh y logout ✅ · recuperación de contraseña · consulta de auditoría
-- [ ] M1 — Gestión de pacientes (servicio en progreso, faltan controladores)
+- [ ] M1 — Gestión de pacientes: servicio (registro, búsqueda, edición y antecedentes) ✅ · controladores REST
 - [ ] M2 — Atención médica
 - [ ] M3 — Referencia médica con PDF (JasperReports)
 - [ ] M4 — Historial clínico
 - [ ] M5 — Dashboard estadístico y reportes
 - [ ] M6 — Notificaciones (WebSocket y FCM)
 - [ ] M8 — Administración
-- [ ] Panel web: login, layout y pantallas por módulo
+- [ ] Panel web: pantalla de login ✅ · conexión del login con la API · layout · pantallas por módulo
 - [ ] App móvil Android para estudiantes
 - [ ] Nginx, CI/CD y despliegue on-premise
 - [ ] Futuro — Agenda y citas de seguimiento
