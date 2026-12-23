@@ -73,7 +73,7 @@ It is designed for the medical department of any educational institution, from a
 | **Dean / Administrator** | Web | Sees **aggregated** dashboards and reports (never individual records), manages users and catalogs. |
 | **Student** | Mobile app | Views their own consultations in read-only mode and receives notifications. |
 
-> **Status:** in development. The requirements and design phase is closed (see [`docs/`](docs/)); implementation moves forward module by module, starting with M7 (Security) and M1 (Patients).
+> **Status:** in development. The requirements and design phase is closed (see [`docs/`](docs/)); implementation moves forward module by module, starting with M7 (Security) and M1 (Patients). See the [roadmap](#roadmap) for details, updated on 2026-12-22.
 
 ## Screenshots
 
@@ -475,14 +475,14 @@ The Nginx configuration and the CI/CD pipeline (`.github/workflows/`) are pendin
 - [x] Phase 2 — Design (data model, API contract, diagrams, ADRs, design system)
 - [x] Database schema with Flyway migrations
 - [ ] M7 — Security: login, refresh and logout ✅ · password recovery · audit log queries
-- [ ] M1 — Patient management (service in progress, controllers missing)
+- [ ] M1 — Patient management: service (registration, search, editing and medical background) ✅ · REST controllers
 - [ ] M2 — Medical care
 - [ ] M3 — Medical referral with PDF (JasperReports)
 - [ ] M4 — Clinical record
 - [ ] M5 — Statistics dashboard and reports
 - [ ] M6 — Notifications (WebSocket and FCM)
 - [ ] M8 — Administration
-- [ ] Web panel: login, layout and per-module screens
+- [ ] Web panel: login screen ✅ · login connection to the API · layout · per-module screens
 - [ ] Android mobile app for students
 - [ ] Nginx, CI/CD and on-premise deployment
 - [ ] Future — Scheduling and follow-up appointments
