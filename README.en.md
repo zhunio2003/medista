@@ -296,6 +296,8 @@ npm start
 
 Open `http://localhost:4200`.
 
+In development, `ng serve` forwards requests starting with `/api` to `http://localhost:8000` (see [`proxy.conf.json`](frontend/web/proxy.conf.json)). The backend must therefore be running, and no CORS setup is needed.
+
 ### Mobile App
 
 The Android app (Kotlin) is not in the repository yet. This section will be completed once the project is created in `mobile/`.
