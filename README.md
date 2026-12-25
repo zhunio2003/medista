@@ -296,6 +296,8 @@ npm start
 
 Abre `http://localhost:4200`.
 
+En desarrollo, `ng serve` reenvía las peticiones que empiezan con `/api` a `http://localhost:8000` (ver [`proxy.conf.json`](frontend/web/proxy.conf.json)). Por eso el backend debe estar corriendo y no hace falta configurar CORS.
+
 ### App Móvil
 
 La app Android (Kotlin) todavía no está en el repositorio. Esta sección se completará cuando se cree el proyecto en `mobile/`.
