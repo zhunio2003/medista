@@ -1,59 +1,49 @@
-# Web
+# MEDISTA — Panel web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.2.
+Panel web de MEDISTA para el personal médico y administrativo. Construido con Angular 20 (standalone), Angular Material y Tailwind CSS 4.
 
-## Development server
+La visión general del sistema está en el [README principal](../../README.md).
 
-To start a local development server, run:
+## Requisitos
 
-```bash
-ng serve
-```
+- Node.js 20.19+, 22.12+ o 24
+- npm 10+
+- El backend corriendo en `http://localhost:8000` (ver [cómo levantarlo](../../README.md#backend))
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://localhost:4200`. La página se recarga al guardar cambios.
 
-```bash
-ng generate --help
+### Proxy hacia la API
+
+El navegador solo habla con `localhost:4200`; `ng serve` reenvía todo lo que empieza con `/api` al backend, según [`proxy.conf.json`](proxy.conf.json). Por eso los servicios usan rutas relativas (`/api/v1/...`), nunca `http://localhost:8000`.
+
+## Estructura
+
+```
+src/app/
+├── core/        # servicios, modelos, guards e interceptores
+├── shared/      # componentes y pipes reutilizables
+└── features/    # pantallas por módulo (auth, patients, dashboard...)
 ```
 
-## Building
+Los archivos se nombran en kebab-case (`login-request.ts`).
 
-To build the project run:
+## Comandos
 
-```bash
-ng build
-```
+| Comando | Qué hace |
+| ------- | -------- |
+| `npm start` | Servidor de desarrollo |
+| `npm run build` | Build de producción en `dist/web/browser` |
+| `npm test` | Tests unitarios en modo watch (Jasmine + Karma) |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Tests unitarios, una sola pasada |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Documentación relacionada
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Design system](../../docs/03-DESIGN/DESIGN_SYSTEM.md)
+- [Contrato de la API](../../docs/03-DESIGN/API_CONTRACT_SPECIFICATIONS.md)
