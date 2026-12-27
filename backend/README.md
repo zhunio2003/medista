@@ -103,45 +103,84 @@ The default database host only resolves inside the Docker network, so set `DB_HO
 when running on your machine. Always set the secrets explicitly in production.
 
 ## 8. Database & Migrations
-- Flyway location and naming (`V1__*.sql`)
-- How to add a migration
-- Rule: never edit an applied migration
-- Envers audit tables (`*_aud`)
+Migrations live in `src/main/resources/db/migration` and are named `V<number>__<description>.sql`.
+
+- Never edit an applied migration: Flyway stores its checksum and startup fails if it changes.
+  Add a new migration instead.
+- Hibernate runs with `ddl-auto: validate`, so it never creates tables. Every `@Audited` entity
+  needs a migration for its `<table>_aud` table.
 
 ## 9. Running Tests
-- Unit, integration, architecture (ArchUnit)
-- Commands for each
-- Coverage report (if you use JaCoCo)
+
+```bash
+./mvnw test                                # all tests
+./mvnw test -Dtest=PatientServiceImplTest  # unit tests only
+```
+
+`MedistaApplicationTests` loads the full context, so it needs PostgreSQL and Redis running and the
+same environment variables as section 6.
 
 ## 10. API Documentation
-- Swagger/OpenAPI URL (dev only)
-- Link to the API contracts doc
-- Standard error format (`ErrorResponse`, `ValidationErrorResponse`)
-  and the status-code table
+The full contract is in
+[API_CONTRACT_SPECIFICATIONS.md](../docs/03-DESIGN/API_CONTRACT_SPECIFICATIONS.md). Swagger UI is
+not integrated yet.
+
+Every error handled by `GlobalExceptionHandler` uses the `ErrorResponse` format: `timestamp`,
+`status`, `error`, `message`, `path`, `traceId` and `fieldErrors`.
+
+| Status | When |
+| ------ | ---- |
+| 400 | Field validation failed (see `fieldErrors`) |
+| 401 | Login failed |
+| 403 | The role has no access to the resource |
+| 404 | Resource not found |
+| 409 | Conflict with existing data |
+| 422 | Business rule violated |
+| 500 | Unexpected error |
 
 ## 11. Security
-- JWT auth flow (summary), roles
-- Rate limiting, audit log (HMAC-SHA256)
-- LOPDP / MSP compliance note
-- How to report a vulnerability
+- Stateless JWT sessions: 1-hour access token and 24-hour refresh token. Logout blacklists them in Redis.
+- Only `/api/v1/auth/**` is public. Everything else requires `Authorization: Bearer <accessToken>`.
+- Roles: `MEDICO`, `DECANO`, `ADMINISTRADOR`, `ESTUDIANTE`.
+- Login goes through Spring Security's `AuthenticationManager`. An unknown email, a wrong password
+  and a disabled account get the same 401 response and take a similar time, so an attacker cannot
+  find out which emails exist.
+- At most 5 login attempts every 5 minutes per IP. The counter is kept in memory and resets on restart.
 
 ## 12. Observability
-Actuator endpoints, Prometheus metrics, logging conventions.
+Actuator exposes `health`, `info` and `prometheus` under `/api/actuator`. They currently require
+authentication like any other route.
 
 ## 13. Build & Docker
-- `./mvnw clean package`
-- Dockerfile usage
-- Link to the deployment docs (Docker Compose + Nginx)
+
+```bash
+./mvnw clean package -DskipTests   # target/medista-0.0.1-SNAPSHOT.jar
+```
+
+From the repository root, `docker compose up -d --build backend_medista` builds the image and starts
+the backend with its dependencies.
 
 ## 14. Conventions
-- Class naming table (Xxx, XxxService, XxxServiceImpl, ...)
-- Package naming (`medicalattendance`, not `medical-attendance`)
-- Conventional Commits examples
-- Branch strategy
+- Code, commits and API names in English.
+- Interfaces are named `XxxService` and their implementations `XxxServiceImpl`.
+- Constructor injection with `@RequiredArgsConstructor`, always against the interface.
+- [Conventional Commits](https://www.conventionalcommits.org/), for example
+  `fix(backend/security): reject login for disabled users`.
 
 ## 15. Troubleshooting
-Common errors (port 8080 in use, Flyway checksum mismatch,
-Redis connection refused, invalid JWT key).
+
+| Symptom | Cause and fix |
+| ------- | ------------- |
+| `UnknownHostException: postgres_medista` | Running outside Docker without `DB_HOST` and `DB_PORT`. Use the command in section 6. |
+| Flyway checksum mismatch | An applied migration was edited. Restore it and put the change in a new one. |
+| `Schema validation: missing table [..._aud]` | An `@Audited` entity has no audit table. Add a migration. |
+| Login returns 429 | Rate limit reached. Wait or restart the backend. |
+| A code change has no effect | The process is still running the old code. Restart it. |
+
+For any startup failure, read the last `Caused by` in the stack trace first.
 
 ## 16. Related Documentation
-Links to docs/ (ERS, data model, API contracts, sequence diagrams).
+- [Main README](../README.en.md)
+- [Data model](../docs/03-DESIGN/DATA_MODEL.md)
+- [Sequence diagrams](../docs/03-DESIGN/SEQUENCE_DIAGRAM.md)
+- [Architecture decision records](../docs/03-DESIGN/ADR/)
