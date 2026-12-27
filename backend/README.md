@@ -1,7 +1,7 @@
 # MEDISTA — Backend
 
 REST API for MEDISTA, the medical attention management system. Modular monolith built with
-Java 21 and Spring Boot 4.0.4.
+Java 21 and Spring Boot 4.0.6.
 
 ## Table of Contents
 1. Overview
@@ -24,41 +24,83 @@ Java 21 and Spring Boot 4.0.4.
 ---
 
 ## 1. Overview
-What the backend does, in 3–4 lines. Mention the 8 modules (M1–M8) and
-the clients it serves (Angular web app, Kotlin Android app).
+The backend exposes the REST API used by the Angular web panel and, later, by the Android app
+for students. The design defines eight modules (M1–M8). Authentication (M7) and the patient
+service (M1) are the ones in progress; see the [roadmap](../README.md#roadmap).
 
 ## 2. Tech Stack
-Table: Java 21 | Spring Boot 3.3 | Spring Security + JWT (RS256) |
-PostgreSQL 16 | Redis 7 | Flyway | Hibernate Envers | MapStruct |
-JasperReports | Bucket4j | FCM | WebSocket/STOMP | ArchUnit | JUnit 5
+
+| Technology | Purpose |
+| ---------- | ------- |
+| Java 21, Spring Boot 4.0.6 | Language and framework |
+| Spring Security 7, JJWT | Authentication and authorization |
+| Spring Data JPA, Hibernate 7 | Persistence |
+| Hibernate Envers | Entity revision history |
+| PostgreSQL 16, Flyway | Database and versioned migrations |
+| Redis 7 | JWT blacklist |
+| Bucket4j | Login rate limiting |
+| MapStruct, Lombok | Mapping and boilerplate reduction |
 
 ## 3. Architecture
-- Module-first modular monolith with `api/` and `internal/` isolation
-- Rule enforced by ArchUnit tests
-- Short module table: M1 patient, M2 medicalattendance, M3 referral,
-  M4 clinicalhistory, M5 dashboard, M6 notification, M7 security,
-  M8 administration
-- Link to the full design docs (don't duplicate them)
+Module-first modular monolith. Each module has two zones:
+
+- `api/`: the public contract (service interfaces and DTOs). Other modules may only use this.
+- `internal/`: the implementation (controllers, entities, repositories, mappers).
+
+Full detail in [BACKEND_PACKAGE_STRUCTURE.md](../docs/03-DESIGN/BACKEND_PACKAGE_STRUCTURE.md).
 
 ## 4. Project Structure
-Condensed tree: config/, common/, exception/, one folder per module,
-resources/db/migration, resources/reports, test/architecture.
+
+```
+src/main/java/ec/insti/medista/
+├── config/          # cross-cutting configuration (security)
+├── common/          # shared DTOs, exceptions and Envers revision entity
+├── exception/       # global exception handler
+├── security/        # M7: authentication, JWT, rate limiting
+├── patient/         # M1: patients and background
+└── administration/  # M8: catalogs
+src/main/resources/
+├── application.yml
+└── db/migration/    # Flyway migrations
+```
 
 ## 5. Prerequisites
-JDK 21, Maven, Docker + Docker Compose, (PostgreSQL/Redis via Compose).
+- JDK 21
+- Docker with Docker Compose v2 (PostgreSQL and Redis)
+
+Maven is not required: use the `./mvnw` wrapper.
 
 ## 6. Getting Started
-1. Clone the repo
-2. Start dependencies (`docker compose up -d postgres redis`)
-3. Configure environment variables (see §7)
-4. `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`
-5. Verify: health endpoint + Swagger UI URL
+From the repository root, create `.env` from `.env.example`, fill it in and start the dependencies:
+
+```bash
+docker compose up -d postgres_medista redis_medista
+```
+
+Then, from `backend/`:
+
+```bash
+set -a; source ../.env; set +a
+DB_HOST=localhost DB_PORT=5433 REDIS_HOST=localhost REDIS_PORT=6380 ./mvnw spring-boot:run
+```
+
+Flyway applies pending migrations on startup. The API is served at `http://localhost:8000/api`.
+There is no hot reload: restart the process after changing code.
 
 ## 7. Configuration
-- Spring profiles: dev / prod / test
-- Table of environment variables (name, description, required, default)
-- Where JWT keys and FCM credentials are expected (path only, never values)
-- `.env.example` reference
+
+| Variable | Default | Purpose |
+| -------- | ------- | ------- |
+| `DB_HOST`, `DB_PORT` | `postgres_medista`, `5432` | Database address |
+| `POSTGRES_DB`, `POSTGRES_USER` | `medista_db`, `medista_user` | Database name and user |
+| `POSTGRES_PASS` | development only | Database password |
+| `REDIS_HOST`, `REDIS_PORT` | `localhost`, `6379` | Redis address |
+| `REDIS_PASSWORD` | development only | Redis password |
+| `JWT_SECRET` | development only | Token signing key, in Base64 |
+| `JASYPT_PASSWORD` | development only | Key for encrypted properties |
+
+The default database host only resolves inside the Docker network, so set `DB_HOST` and `DB_PORT`
+when running on your machine. Always set the secrets explicitly in production.
 
 ## 8. Database & Migrations
 - Flyway location and naming (`V1__*.sql`)
