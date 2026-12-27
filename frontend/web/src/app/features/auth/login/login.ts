@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { LoginSceneComponent } from './scene/login-scene';
 import { CaduceusComponent } from '../../../shared/components/caduceus/caduceus';
 import { IconComponent } from '../../../shared/components/icon/icon';
+import {AuthService} from '../../../core/services/auth.service';
 
 /**
  * Dominio institucional permitido (CU-M7-01, paso 2: "Valida que el correo
@@ -37,6 +38,7 @@ export class LoginComponent {
   // FormBuilder. "NonNullable" hace que al resetear el formulario los campos
   // vuelvan a '' en vez de null (menos casos raros que manejar).
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly authService = inject(AuthService);
 
   // Expuesto al template para el texto de ayuda y el mensaje de error.
   protected readonly domain = INSTITUTIONAL_DOMAIN;
@@ -82,10 +84,16 @@ export class LoginComponent {
       return;
     }
 
-    // Aquí se conectará el AuthService con POST /api/v1/auth/login
-    // (API_CONTRACT_SPECIFICATIONS §4.1). getRawValue() devuelve
-    // { email, password } ya tipado como strings.
+    // getRawValue() devuelve { email, password } ya tipado como strings.
     const credentials = this.form.getRawValue();
-    void credentials;
+
+    this.authService.login(credentials).subscribe({
+      next: (response) => {
+        console.log('Login correcto')
+      },
+      error: (err) => {
+        console.log(err.status)
+      },
+    });
   }
 }
