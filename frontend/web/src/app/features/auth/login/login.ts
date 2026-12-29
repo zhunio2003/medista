@@ -66,6 +66,7 @@ export class LoginComponent {
   // ¿Se ve la contraseña? Empieza oculta. Es un signal: al cambiar,
   // el HTML que lo lee (type del input, icono del ojo) se actualiza solo.
   protected readonly showPassword = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
 
   // El botón del ojo alterna entre mostrar y ocultar.
   protected togglePassword(): void {
