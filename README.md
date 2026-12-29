@@ -482,7 +482,7 @@ La configuración de Nginx y el pipeline de CI/CD (`.github/workflows/`) están 
 - [ ] M5 — Dashboard estadístico y reportes
 - [ ] M6 — Notificaciones (WebSocket y FCM)
 - [ ] M8 — Administración
-- [ ] Panel web: pantalla de login ✅ · conexión del login con la API · layout · pantallas por módulo
+- [ ] Panel web: pantalla de login ✅ · petición de login a la API ✅ · guardado de sesión y redirección · layout · pantallas por módulo
 - [ ] App móvil Android para estudiantes
 - [ ] Nginx, CI/CD y despliegue on-premise
 - [ ] Futuro — Agenda y citas de seguimiento
