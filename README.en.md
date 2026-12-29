@@ -484,7 +484,7 @@ The Nginx configuration and the CI/CD pipeline (`.github/workflows/`) are pendin
 - [ ] M5 — Statistics dashboard and reports
 - [ ] M6 — Notifications (WebSocket and FCM)
 - [ ] M8 — Administration
-- [ ] Web panel: login screen ✅ · login connection to the API · layout · per-module screens
+- [ ] Web panel: login screen ✅ · login request to the API ✅ · session storage and redirect · layout · per-module screens
 - [ ] Android mobile app for students
 - [ ] Nginx, CI/CD and on-premise deployment
 - [ ] Future — Scheduling and follow-up appointments
