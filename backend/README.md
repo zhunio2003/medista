@@ -4,29 +4,29 @@ REST API for MEDISTA, the medical attention management system. Modular monolith 
 Java 21 and Spring Boot 4.0.6.
 
 ## Table of Contents
-1. Overview
-2. Tech Stack
-3. Architecture
-4. Project Structure
-5. Prerequisites
-6. Getting Started
-7. Configuration
-8. Database & Migrations
-9. Running Tests
-10. API Documentation
-11. Security
-12. Observability
-13. Build & Docker
-14. Conventions
-15. Troubleshooting
-16. Related Documentation
+1. [Overview](#1-overview)
+2. [Tech Stack](#2-tech-stack)
+3. [Architecture](#3-architecture)
+4. [Project Structure](#4-project-structure)
+5. [Prerequisites](#5-prerequisites)
+6. [Getting Started](#6-getting-started)
+7. [Configuration](#7-configuration)
+8. [Database & Migrations](#8-database--migrations)
+9. [Running Tests](#9-running-tests)
+10. [API Documentation](#10-api-documentation)
+11. [Security](#11-security)
+12. [Observability](#12-observability)
+13. [Build & Docker](#13-build--docker)
+14. [Conventions](#14-conventions)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Related Documentation](#16-related-documentation)
 
 ---
 
 ## 1. Overview
 The backend exposes the REST API used by the Angular web panel and, later, by the Android app
 for students. The design defines eight modules (M1–M8). Authentication (M7) and the patient
-service (M1) are the ones in progress; see the [roadmap](../README.md#roadmap).
+service (M1) are the ones in progress; see the [roadmap](../README.en.md#roadmap).
 
 ## 2. Tech Stack
 
