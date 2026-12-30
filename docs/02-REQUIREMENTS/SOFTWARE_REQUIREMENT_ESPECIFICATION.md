@@ -454,7 +454,7 @@ El sistema provee dos tipos de interfaz gráfica según el rol del usuario:
  
 | Interfaz | Usuarios | Descripción |
 |----------|----------|-------------|
-| Aplicación web | Médico, Decano, Administrador del Sistema | Interfaz SPA desarrollada en Angular 19 con Angular Material y Tailwind CSS. Accesible desde cualquier navegador web moderno. Diseño responsivo adaptable a diferentes resoluciones de pantalla. |
+| Aplicación web | Médico, Decano, Administrador del Sistema | Interfaz SPA desarrollada en Angular 20 con Angular Material y Tailwind CSS. Accesible desde cualquier navegador web moderno. Diseño responsivo adaptable a diferentes resoluciones de pantalla. |
 | Aplicación móvil | Estudiante | Aplicación nativa Android desarrollada en Kotlin. Interfaz simplificada de solo lectura orientada a la consulta del historial clínico personal y recepción de notificaciones push. Compatible con Android 8.0 (API 26) en adelante. | 
 ### 5.2 Interfaces de Hardware
  
@@ -491,7 +491,7 @@ El sistema provee dos tipos de interfaz gráfica según el rol del usuario:
 
 | ID | Categoría | Restricción |
 |----|-----------|-------------|
-| RS-01 | Tecnológica | El stack tecnológico del sistema es fijo para la presente versión. El backend debe desarrollarse en Java 21 con Spring Boot 4.0.0, el frontend web en Angular 19, la aplicación móvil en Kotlin nativo para Android, la base de datos principal en PostgreSQL 16 y la caché en Redis 7. No se permite la incorporación de tecnologías alternativas sin una revisión formal del documento de arquitectura. |
+| RS-01 | Tecnológica | El stack tecnológico del sistema es fijo para la presente versión. El backend debe desarrollarse en Java 21 con Spring Boot 4.0, el frontend web en Angular 20, la aplicación móvil en Kotlin nativo para Android, la base de datos principal en PostgreSQL 16 y la caché en Redis 7. No se permite la incorporación de tecnologías alternativas sin una revisión formal del documento de arquitectura. |
 | RS-02 | Tecnológica | El despliegue del sistema en la presente versión se realiza exclusivamente mediante Docker Compose en el servidor local del instituto. No se contempla el uso de Kubernetes ni de servicios de infraestructura en la nube pública. |
 | RS-03 | Tecnológica | Firebase Cloud Messaging es el único servicio externo permitido en el sistema, limitado exclusivamente al envío de notificaciones push a dispositivos móviles. Ningún dato clínico es transmitido a servicios externos. |
 | RS-04 | De datos | Todos los datos clínicos del sistema residen exclusivamente en el servidor local de la institución. No se permite la transferencia, replicación ni exportación de datos clínicos individuales fuera de la infraestructura institucional bajo ninguna circunstancia. |
