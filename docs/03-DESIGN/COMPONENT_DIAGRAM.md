@@ -39,7 +39,7 @@ El diagrama visual de componentes se muestra a continuación en formato Mermaid,
 ```mermaid
 flowchart LR
     subgraph CLIENTES["Clientes"]
-        C1["C1 · Angular Web App<br/>Angular 19 · NgRx Signals"]
+        C1["C1 · Angular Web App<br/>Angular 20 · NgRx Signals"]
         C2["C2 · Android App<br/>Kotlin nativo"]
     end
 
@@ -81,7 +81,7 @@ flowchart LR
 
 | # | Componente | Tipo | Ubicación | Tecnología |
 |---|-----------|------|-----------|------------|
-| C1 | Angular Web App | Cliente web | Browser del usuario | Angular 19, Angular Material, NgRx Signals, Tailwind CSS |
+| C1 | Angular Web App | Cliente web | Browser del usuario | Angular 20, Angular Material, NgRx Signals, Tailwind CSS |
 | C2 | Android App | Cliente móvil | Dispositivo del estudiante | Kotlin, Android nativo |
 | C3 | Nginx Reverse Proxy | Proxy inverso | Servidor local del instituto | Nginx (contenedor Docker) |
 | C4 | Spring Boot Backend | Servidor de aplicación | Servidor local del instituto | Java 21, Spring Boot 4.0 (contenedor Docker) |
@@ -95,7 +95,7 @@ flowchart LR
 
 ### 3.1 Angular Web App
 
-Aplicación web de página única (SPA) desarrollada con Angular 19. Constituye la interfaz principal del sistema, destinada al personal médico, administrativo y directivo de la institución. Provee acceso a la totalidad de los módulos funcionales del sistema: registro de pacientes, atenciones médicas, referencias, historial clínico, dashboard estadístico, notificaciones y administración.
+Aplicación web de página única (SPA) desarrollada con Angular 20. Constituye la interfaz principal del sistema, destinada al personal médico, administrativo y directivo de la institución. Provee acceso a la totalidad de los módulos funcionales del sistema: registro de pacientes, atenciones médicas, referencias, historial clínico, dashboard estadístico, notificaciones y administración.
 
 Se ejecuta íntegramente en el navegador del usuario y no depende de ningún servidor de renderizado. Toda la comunicación con el backend ocurre a través de Nginx: peticiones REST para operaciones de datos y una conexión WebSocket/STOMP persistente para la recepción de notificaciones en tiempo real.
 
